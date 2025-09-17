@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+    }
+    form {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    input[type="radio"], input[type="checkbox"] {
+      width: auto;
+      margin-top: 0;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 15px;
+      background-color: #af4c7f;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #893a61;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Contact Us</h2>
+  <form id="contactForm" action="https://formspree.io/f/xjkeerlq" method="POST">
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+    <label>Phone number:</label>
+    <input type="tel" name="phone" placeholder="Enter your phone number">
+
+    <label>Gender:</label>
+    <input type="radio" id="male" name="gender" value="Male" required>
+    <label for="male" style="display:inline;">Male</label>
+    <input type="radio" id="female" name="gender" value="Female">
+    <label for="female" style="display:inline;">Female</label>
+
+    <label>Date of birth:</label>
+    <input type="date" name="dob">
+
+    <label>Interests:</label>
+    <input type="checkbox" id="web" name="interests[]" value="Web Development">
+    <label for="web" style="display:inline;">Web Development</label>
+    <input type="checkbox" id="design" name="interests[]" value="Design">
+    <label for="design" style="display:inline;">Design</label>
+    <input type="checkbox" id="marketing" name="interests[]" value="Marketing">
+    <label for="marketing" style="display:inline;">Marketing</label>
+
+    <label for="country">Country:</label>
+    <select id="country" name="country" required>
+      <option value="">--Select your country--</option>
+      <option value="Tunisia">Tunisia</option>
+      <option value="France">France</option>
+      <option value="India">India</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label for="message">Message:</label>
+    <textarea id="message" name="message" rows="4" placeholder="Write your message..." required></textarea>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="formMessage" style="display:none; color:lightgreen; margin-top:10px;">
+    ✅ Thank you! Your message has been sent.
+  </p>
+
+  <script>
+    const form = document.querySelector("form");
+    const msg = document.getElementById("formMessage");
+
+    form.addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const data = new FormData(form);
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (response.ok) {
+        msg.style.display = "block";
+        form.reset();
+      } else {
+        alert("❌ Oops! Something went wrong.");
+      }
+    });
+  </script>
+</body>
+</html>
